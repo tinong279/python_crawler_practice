@@ -20,7 +20,6 @@ else:
     print("溫度狀態:正常")
 
 
-# ---------------------這段是從分支合進來的-------------------------------------------------
 class SensorReader:
     def __init__(self, sensor_name, temperature, humidity):
         self.sensor_name = sensor_name
@@ -39,4 +38,3 @@ reader = SensorReader("溫溼度感測器", 32.5, 60)
 sensor_data = reader.read()
 
 print(sensor_data)
-# ----------------------------------------------------------------------
