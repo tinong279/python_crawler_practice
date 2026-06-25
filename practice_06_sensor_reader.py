@@ -18,3 +18,23 @@ if sensor_data["temperature"] >= 30:
     print("溫度狀態:超過警戒值")
 else:
     print("溫度狀態:正常")
+
+
+class SensorReader:
+    def __init__(self, sensor_name, temperature, humidity):
+        self.sensor_name = sensor_name
+        self.temperature = temperature
+        self.humidity = humidity
+
+    def read(self):
+        return {
+            "sensor_name": self.sensor_name,
+            "temperature": self.temperature,
+            "humidity": self.humidity,
+        }
+
+
+reader = SensorReader("溫溼度感測器", 32.5, 60)
+sensor_data = reader.read()
+
+print(sensor_data)
