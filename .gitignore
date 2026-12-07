@@ -1,0 +1,12 @@
+# Python 虛擬環境
+venv/
+.venv/
+
+# Python 快取
+__pycache__/
+
+# 本機資料庫檔（可用 init_db.py 重建）
+*.db
+
+# 執行時產生的 log
+logs/
