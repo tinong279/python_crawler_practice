@@ -555,3 +555,20 @@ def create_sensor(sensor: SensorCreate) -> dict:
     if sensor_name_exists(sensor.sensor_name):
         raise HTTPException(status_code=409, detail="Sensor name already exists")
     return insert_sensor(sensor)
+
+
+# ---------------------------------------------------------------
+# Week 26：在 feature/latest-log 分支開發的新功能
+# ---------------------------------------------------------------
+@app.get("/sensors/{sensor_id}/latest")
+def get_latest_log(sensor_id: int) -> dict:
+    """查詢某台感測器最新一筆紀錄；感測器不存在或沒有紀錄時回 404。"""
+    # 先確認感測器存在
+    if not sensor_exists(sensor_id):
+        raise HTTPException(status_code=404, detail="Sensor not found")
+
+    # 沿用 Week 19 的函式，只取最新 1 筆
+    logs = get_logs_by_sensor(sensor_id, 1)
+    if not logs:
+        raise HTTPException(status_code=404, detail="No logs for this sensor")
+    return logs[0]
