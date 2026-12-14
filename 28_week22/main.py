@@ -570,5 +570,5 @@ def get_latest_log(sensor_id: int) -> dict:
     # 沿用 Week 19 的函式，只取最新 1 筆
     logs = get_logs_by_sensor(sensor_id, 1)
     if not logs:
-        raise HTTPException(status_code=404, detail="No logs for this sensor")
+        raise HTTPException(status_code=404, detail="This sensor has no logs yet")
     return logs[0]
